@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToolRent — аренда инструментов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">Tool<span class="accent">Rent</span></div>
+  <nav class="nav">
+    <button class="nav-btn active" data-page="catalog">Каталог</button>
+    <button class="nav-btn" data-page="booking">Бронирование</button>
+    <button class="nav-btn" data-page="profile">Профиль</button>
+    <button class="nav-btn" data-page="reviews">Отзывы</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ КАТАЛОГ ============ -->
+  <section id="page-catalog" class="page active">
+    <div class="page-head">
+      <h1>Каталог</h1>
+      <p class="subtitle">Профессиональные инструменты в аренду. Бери на день — работай как профи.</p>
+    </div>
+    <div class="toolbar">
+      <input type="text" id="search" placeholder="Поиск по названию...">
+    </div>
+    <div class="grid" id="catalog-grid"></div>
+  </section>
+
+  <!-- ============ СТРАНИЦА ИНСТРУМЕНТА ============ -->
+  <section id="page-tool" class="page">
+    <button class="back-btn" data-page="catalog">← Назад в каталог</button>
+    <div id="tool-detail"></div>
+  </section>
+
+  <!-- ============ БРОНИРОВАНИЕ ============ -->
+  <section id="page-booking" class="page">
+    <h1>Бронирование</h1>
+    <div id="booking-wrap"></div>
+  </section>
+
+  <!-- ============ ПРОФИЛЬ ============ -->
+  <section id="page-profile" class="page">
+    <h1>Профиль</h1>
+    <div class="card profile-card">
+      <label class="field-label">Ваше имя</label>
+      <input type="text" id="profile-name" placeholder="Как к вам обращаться?">
+      <button class="btn btn-outline" id="save-name">Сохранить</button>
+    </div>
+    <h2>Мои бронирования</h2>
+    <div id="my-bookings"></div>
+  </section>
+
+  <!-- ============ ОТЗЫВЫ ============ -->
+  <section id="page-reviews" class="page">
+    <h1>Отзывы</h1>
+    <div class="card">
+      <h3>Оставить отзыв</h3>
+      <div class="review-form">
+        <select id="rev-tool"></select>
+        <div class="stars-input" id="stars-input">
+          <span data-star="1">★</span><span data-star="2">★</span><span data-star="3">★</span>
+          <span data-star="4">★</span><span data-star="5">★</span>
+        </div>
+        <textarea id="rev-text" placeholder="Ваш отзыв..." rows="3"></textarea>
+        <button class="btn" id="rev-submit">Отправить</button>
+      </div>
+    </div>
+    <div id="reviews-list"></div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+<footer class="footer">ToolRent © 2026</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
